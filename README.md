@@ -46,7 +46,7 @@ https://github.com/PeterSwinkels/8086-Emulator-Trace-Cleanup
 
 Purpose:
 
-This program is not meant to be a user-friendly emulator for people who just want to for example, play old DOS games. It's purpose is to provide an open-source emulator which can be used to experiment with x86 assembly and investigating how old x86 programs (primarily old DOS softtware) work.
+This program is not meant to be a user-friendly emulator for people who just want to for example, play old DOS games. It's purpose is to provide an open-source emulator which can be used to experiment with x86 assembly and investigating how old x86 programs (primarily old DOS software) work.
 
 Some easier to use and far more complete emulators:
 
