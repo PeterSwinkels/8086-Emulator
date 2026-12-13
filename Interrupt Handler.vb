@@ -313,8 +313,7 @@ Public Module InterruptHandlerModule
                      If Not MCC.IsMDA Then
                         If CPU.Registers(Registers16BitE.BX) = &H0% Then
                            CPU.Registers(SubRegisters8BitE.AL, NewValue:=&H1B%)
-                           Address = (CPU.Registers(SegmentRegistersE.ES) << &H4%)
-                           Position = CPU.Registers(Registers16BitE.DI)
+                           Address = (CPU.Registers(SegmentRegistersE.ES) << &H4%) + CPU.Registers(Registers16BitE.DI)
                            Memory.PutRange(Address, VGA.GetDynamicFunctionality)
                         End If
                      End If
