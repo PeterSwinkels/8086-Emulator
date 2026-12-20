@@ -1,0 +1,5 @@
+8086 Emulator:
+1. EGA ondersteuning voor int 10h, ch en dh toevoegen.
+
+
+

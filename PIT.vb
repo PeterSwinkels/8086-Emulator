@@ -4,6 +4,7 @@ Option Explicit On
 Option Infer Off
 Option Strict On
 
+Imports Emulator8086Program.CPU8086Class
 Imports System
 Imports System.Threading.Tasks
 

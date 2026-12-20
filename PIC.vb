@@ -43,7 +43,6 @@ Public Class PICClass
          If IRQ IsNot Nothing Then
             PendingIRQs = ToByte(PendingIRQs And Not (&H1% << IRQ))
             Vector = CByte(&H8% + IRQ)
-            CPU.Registers(FlagRegistersE.IF, NewValue:=False)
          End If
       End If
 

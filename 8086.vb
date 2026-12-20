@@ -813,13 +813,14 @@ Public Class CPU8086Class
       SyncLock SYNCHRONIZER
          Dim Vector As Integer? = PIC.GetInterruptVector()
 
-         If Vector IsNot Nothing Then
-            ExecuteInterrupt(OpcodesE.INT, Vector)
-         End If
-
-         If DoSystemTimerTick AndAlso CBool(Registers(FlagRegistersE.IF)) Then
-            ExecuteInterrupt(OpcodesE.INT, SYSTEM_TIMER_TICK)
-            DoSystemTimerTick = False
+         If CBool(Registers(FlagRegistersE.IF)) Then
+            If Vector IsNot Nothing Then
+               ExecuteInterrupt(OpcodesE.INT, Vector)
+            ElseIf DoSystemTimerTick Then
+               ExecuteInterrupt(OpcodesE.INT, SYSTEM_TIMER_TICK)
+               DoSystemTimerTick = False
+            End If
+            CPU.Registers(FlagRegistersE.IF, NewValue:=False)
          End If
       End SyncLock
    End Sub
