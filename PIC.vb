@@ -9,7 +9,7 @@ Imports System.Convert
 
 'This class contains the 8259 PIC.
 Public Class PICClass
-   Private Const NON_SPECIFIC_EOI As Byte = &H20%   'Defines a non-specific EOI.
+   Public Const NON_SPECIFIC_EOI As Byte = &H20%   'Defines a non-specific EOI.
 
    Private IRQMask As Byte = &HFF%      'Contains the IRQ mask.
    Private PendingIRQs As Byte = &H0%   'Contains the active IRQs.

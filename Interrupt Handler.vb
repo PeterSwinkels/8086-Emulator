@@ -51,7 +51,7 @@ Public Module InterruptHandlerModule
          Select Case Vector
             Case &H8%
                UpdateClockCounter()
-               PIC.WriteCommand(&H20%)
+               PIC.WriteCommand(PICClass.NON_SPECIFIC_EOI)
                Success = True
             Case &H9%
                Memory(AddressesE.KeyboardFlags) = ToByte(GetKeyboardFlags() And &HFF%)
@@ -405,6 +405,7 @@ Public Module InterruptHandlerModule
                      Success = True
                End Select
             Case &H1C%
+               PIC.WriteCommand(PICClass.NON_SPECIFIC_EOI)
                Success = True
             Case &H20%, &H22%
                CPU.ClockToken.Cancel()

@@ -820,7 +820,6 @@ Public Class CPU8086Class
                ExecuteInterrupt(OpcodesE.INT, SYSTEM_TIMER_TICK)
                DoSystemTimerTick = False
             End If
-            CPU.Registers(FlagRegistersE.IF, NewValue:=False)
          End If
       End SyncLock
    End Sub
@@ -1353,11 +1352,13 @@ Public Class CPU8086Class
          Case OpcodesE.IN_AX_BYTE
             RaiseEvent ReadIOPort(GetByteCSIP(), NewValue, Is8Bit:=False)
             Registers(Registers16BitE.AX, NewValue:=NewValue)
+         Case OpcodesE.INT, OpcodesE.INT3, OpcodesE.INTO
+            ExecuteInterrupt(Opcode)
          Case OpcodesE.IRET
             Registers(Registers16BitE.IP, NewValue:=Stack())
             Registers(SegmentRegistersE.CS, NewValue:=Stack())
             Registers(FlagRegistersE.All, NewValue:=Stack())
-            PIC.WriteCommand(&H20%)
+            PIC.WriteCommand(PICClass.NON_SPECIFIC_EOI)
             If CBool(Registers(FlagRegistersE.TF)) Then
                If Not ExecuteOpcode() Then
                   ExecuteInterrupt(OpcodesE.INT, Vector:=INVALID_OPCODE)
@@ -1365,8 +1366,6 @@ Public Class CPU8086Class
                ExecuteInterrupt(OpcodesE.INT, Vector:=SINGLE_STEP)
                Registers(FlagRegistersE.TF, NewValue:=False)
             End If
-         Case OpcodesE.INT, OpcodesE.INT3, OpcodesE.INTO
-            ExecuteInterrupt(Opcode)
          Case OpcodesE.LAHF
             Registers(SubRegisters8BitE.AH, NewValue:=Registers(FlagRegistersE.All) And LOW_FLAG_BITS)
          Case OpcodesE.LDS, OpcodesE.LES
